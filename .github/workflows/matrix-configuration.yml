@@ -1,26 +1,29 @@
 name: Matrix Configurations
-on:
-    push:
-    workflow_dispatch: 
-
 jobs:
   deploy:
     strategy:
-        fail-fast: false
-        max-parallel: 2
-        matrix: 
-          os: [ubuntu-latest, ubuntu-22.04, windows-latest]
-          images: [hello-world, alpine]
-          exclude: 
-          - os: windows-latest
-            images: alpine
-          include: 
-          - os: ubuntu-22.04
-            images: amd64/alpine
-
-    runs-on: "${{ matrix.os }}"
-    steps: 
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        os:
+        - ubuntu-latest
+        - ubuntu-22.04
+        - windows-latest
+        images:
+        - hello-world
+        - alpine
+        exclude:
+        - os: windows-latest
+          images: alpine
+        include:
+        - os: ubuntu-22.04
+          images: amd64/alpine
+    runs-on: ${{ matrix.os }}
+    steps:
     - name: Getting docker details
       run: docker info
     - name: Creating multiple container using diff images on diff os
       run: docker run ${{ matrix.images }}
+'on':
+  push: null
+  workflow_dispatch: null

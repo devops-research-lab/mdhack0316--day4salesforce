@@ -1,19 +1,18 @@
 name: generating ascii artwork
-
-on: push
-
-jobs: 
+jobs:
   myartwork:
     runs-on: ubuntu-latest
     steps:
-    - name: checkout 
+    - name: checkout
       uses: actions/checkout@v4
-
     - name: list all files
       run: ls -lart
-
     - name: Executing Shell Script .
-      run: |
-        chmod +x ascii-script.sh
+      run: 'chmod +x ascii-script.sh
+
         ./ascii-script.sh
 
+        '
+'on':
+  push: null
+  workflow_dispatch: null
